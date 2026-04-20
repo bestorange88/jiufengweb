@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getDictionary, type Locale } from "@/lib/i18n";
 import Header from "@/app/components/Header";
 import Footer from "@/app/components/Footer";
+import SetLang from "@/app/components/SetLang";
 
 export function generateStaticParams() {
   return [{ locale: "zh" }, { locale: "en" }];
@@ -50,6 +51,7 @@ export default async function LocaleLayout({
 
   return (
     <>
+      <SetLang locale={safeLocale} />
       <Header dict={dict} locale={safeLocale} />
       <main className="flex-1 pt-16 md:pt-20">{children}</main>
       <Footer dict={dict} locale={safeLocale} />
